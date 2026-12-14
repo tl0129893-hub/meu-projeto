@@ -2,35 +2,30 @@ import { Component, input } from '@angular/core';
 
 let contador = 0;
 
-/**
- * Marca do Meu Extrato: monograma "ME" num oval, com uma estrela de 4 pontas.
- * variante "dourado" (para fundo azul-marinho) ou "marinho" (para fundo claro).
- */
+/** Monograma geométrico ME; dourado no menu e marinho nas telas claras. */
 @Component({
   selector: 'app-logo',
   template: `
-    <svg [attr.height]="altura()" viewBox="0 0 100 150" role="img" aria-label="Meu Extrato">
+    <svg [attr.height]="altura()" viewBox="0 0 120 120" role="img" aria-label="Monograma ME — MeuExtrato">
       <defs>
         <linearGradient [attr.id]="id" x1="0" y1="0" x2="1" y2="1">
           @if (variante() === 'dourado') {
-            <stop offset="0" stop-color="#EBCB94" />
+            <stop offset="0" stop-color="#F0D4A5" />
             <stop offset="0.55" stop-color="#D9AD72" />
-            <stop offset="1" stop-color="#A9773A" />
+            <stop offset="1" stop-color="#B5843F" />
           } @else {
-            <stop offset="0" stop-color="#1D3D63" />
+            <stop offset="0" stop-color="#294F75" />
             <stop offset="1" stop-color="#142F4F" />
           }
         </linearGradient>
       </defs>
-      <rect x="5" y="4" width="90" height="142" rx="45" fill="none" [attr.stroke]="'url(#' + id + ')'" stroke-width="2.2" />
-      <!-- letras altas e finas, como na marca: a fonte é esticada na vertical -->
-      <g transform="scale(1 1.32)">
-        <text x="48" y="64" text-anchor="middle" [attr.fill]="'url(#' + id + ')'"
-              font-family="'Cormorant Garamond', Georgia, serif" font-size="60" font-weight="500">M</text>
-        <text x="50" y="99" text-anchor="middle" [attr.fill]="'url(#' + id + ')'"
-              font-family="'Cormorant Garamond', Georgia, serif" font-size="58" font-weight="500">E</text>
+      <!-- Monograma geométrico: o traço direito do M também forma a haste do E. -->
+      <g [attr.stroke]="'url(#' + id + ')'" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 99V22L49 61L84 22V99" />
+        <path d="M84 61H108M84 80H103M84 99H108" />
       </g>
-      <path d="M79 47 80.5 52.5 86 54 80.5 55.5 79 61 77.5 55.5 72 54 77.5 52.5Z" [attr.fill]="'url(#' + id + ')'" />
+      <path d="M97 16L99.5 22.5L106 25L99.5 27.5L97 34L94.5 27.5L88 25L94.5 22.5Z"
+            [attr.fill]="'url(#' + id + ')'" />
     </svg>
   `,
   styles: ':host { display: inline-flex; line-height: 0; }',

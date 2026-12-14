@@ -339,3 +339,56 @@ tfoot td { font-weight: 600; background: var(--bege); border-bottom: 0; }
   .usuario-menu { bottom: auto; top: 60px; z-index: 5; }
   .conteudo { padding: 24px 16px 40px; }
 }
+
+
+/* ---------------------------------------------------------- refinamento visual da identidade MeuExtrato */
+:focus-visible {
+  outline: 3px solid rgba(217, 173, 114, .72);
+  outline-offset: 3px;
+}
+
+.lateral nav a {
+  position: relative;
+  min-height: 44px;
+}
+.lateral nav a.ativo {
+  box-shadow: inset 3px 0 0 var(--dourado);
+  background: linear-gradient(90deg, rgba(255,255,255,.13), rgba(255,255,255,.055));
+}
+
+.painel, .filtros, table, .destaque, .indicador,
+.conta-cartao, .grafico-cartao, .legenda-cartao, .dica-cartao {
+  border: 1px solid rgba(20, 47, 79, .065);
+}
+
+input, select, .campo, button, .botao, .botao-pilula {
+  transition: border-color .18s ease, background-color .18s ease,
+              box-shadow .18s ease, transform .18s ease;
+}
+button:not(:disabled):active, .botao:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 560px) {
+  .conteudo { padding: 22px 14px 32px; }
+  .pagina-topo { flex-direction: column; gap: 12px; }
+  .pagina-topo h1 { font-size: 28px; }
+  .indicadores { gap: 12px; margin-bottom: 26px; }
+  .indicador { padding: 20px 18px; }
+  .indicador-valor { font-size: 24px; }
+  .contas-grade { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .conta-cartao { padding: 18px; }
+  .painel { padding: 18px; }
+  .login-conteudo { padding: 48px 24px 118px; }
+  .login-marca h1 { font-size: 30px; }
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

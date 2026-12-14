@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 150"><rect x="0" y="0" width="100" height="150" rx="50" fill="#142F4F"/><rect x="7" y="6" width="86" height="138" rx="43" fill="none" stroke="#D9AD72" stroke-width="3"/><text x="47" y="80" text-anchor="middle" fill="#D9AD72" font-family="Georgia, serif" font-size="62">M</text><text x="50" y="124" text-anchor="middle" fill="#D9AD72" font-family="Georgia, serif" font-size="58">E</text><path d="M77 49 78.6 54.4 84 56 78.6 57.6 77 63 75.4 57.6 70 56 75.4 54.4Z" fill="#D9AD72"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0D4A5"/><stop offset=".55" stop-color="#D9AD72"/><stop offset="1" stop-color="#B5843F"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="26" fill="#142F4F"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 99V22L49 61L84 22V99"/>
+    <path d="M84 61H108M84 80H103M84 99H108"/>
+  </g>
+  <path d="M97 16L99.5 22.5L106 25L99.5 27.5L97 34L94.5 27.5L88 25L94.5 22.5Z" fill="url(#gold)"/>
+</svg>
