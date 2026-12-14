@@ -5,6 +5,7 @@ import br.com.setrem.extrato.seguranca.GoogleTokenVerifier;
 import br.com.setrem.extrato.seguranca.LoginService;
 import br.com.setrem.extrato.seguranca.SessaoService;
 import br.com.setrem.extrato.seguranca.UsuarioLogado;
+import br.com.setrem.extrato.seguranca.UsuarioTeste;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
@@ -111,7 +112,7 @@ public class AuthResource {
         if (!loginTeste) {
             throw ApiErro.excecao(Response.Status.NOT_FOUND, "O login de teste está desligado.");
         }
-        return logado(login.entrar("teste@extrato.local", "Usuário de Teste", null), Response.Status.OK);
+        return logado(login.entrar(UsuarioTeste.EMAIL, UsuarioTeste.NOME, null), Response.Status.OK);
     }
 
     @GET

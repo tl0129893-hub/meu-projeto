@@ -16,6 +16,9 @@ Software de gestão financeira pessoal com:
 | Frontend | **Angular** 22 (componentes standalone, signals, rotas com guard, interceptor HTTP) |
 | Banco    | H2 em arquivo (pasta `dados/`), sem instalar nada. PostgreSQL é opcional (seção 7). |
 
+**Usuário de teste** (já vem com contas, categorias e transações de exemplo):
+botão **"Entrar como usuário de teste"**, ou e-mail **`teste@extrato.local`** e senha **`teste123`**.
+
 ---
 
 ## 1. Como compilar e executar
@@ -164,6 +167,7 @@ Os dados ficam em `dados/extrato.mv.db`. Apague essa pasta para zerar tudo.
 | `app.jwt.horas` | 8 | validade do login |
 | `app.jwt.cookie-seguro` | false | `true` exige HTTPS para o cookie |
 | `app.login-teste` | true | mostra o botão "usuário de teste" |
+| `app.login-teste.senha` | teste123 | senha do usuário de teste (`teste@extrato.local`) |
 | `app.dados-exemplo` | true | cria dados fictícios no primeiro login |
 | `app.google.client-id` | vazio | ativa o botão do Google (seção 3) |
 

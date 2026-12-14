@@ -99,6 +99,18 @@ class ExtratoApiTest {
     }
 
     @Test
+    void usuarioDeTesteEntraComEmailESenha() {
+        given().contentType("application/json")
+                .body(Map.of("email", "teste@extrato.local", "senha", "teste123"))
+                .post("/api/auth/login").then().statusCode(200)
+                .body("email", equalTo("teste@extrato.local"))
+                .cookie(COOKIE);
+        given().contentType("application/json")
+                .body(Map.of("email", "teste@extrato.local", "senha", "errada"))
+                .post("/api/auth/login").then().statusCode(401);
+    }
+
+    @Test
     void loginDevolveJwtEmCookieHttpOnly() {
         var resp = given().post("/api/auth/teste").then().statusCode(200)
                 .body("email", equalTo("teste@extrato.local"))
