@@ -16,8 +16,8 @@ export class ApiService {
   private http = inject(HttpClient);
 
   // ---- tela inicial
-  resumo(): Observable<Resumo> {
-    return this.http.get<Resumo>('/api/resumo');
+  resumo(mes?: string): Observable<Resumo> {
+    return this.http.get<Resumo>('/api/resumo', { params: mes ? { mes } : {} });
   }
 
   // ---- contas

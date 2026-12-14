@@ -199,6 +199,22 @@ class ExtratoApiTest {
         assertFalse(saldos.isEmpty());
         BigDecimal soma = saldos.stream().reduce(BigDecimal.ZERO, BigDecimal::add);
         assertEquals(0, soma.compareTo(r.getObject("saldoGeral", BigDecimal.class)), "saldo geral = soma das contas");
+
+        // No mês atual (sem lançamentos futuros) o saldo do fim do mês é o saldo geral de hoje
+        assertEquals(0, r.getObject("saldoGeralFimMes", BigDecimal.class).compareTo(r.getObject("saldoGeral", BigDecimal.class)));
+
+        // Histórico de 6 meses para o gráfico; o último é o mês escolhido
+        assertEquals(6, r.getList("historico").size());
+        assertEquals(0, r.getObject("historico[-1].entradas", BigDecimal.class)
+                .compareTo(r.getObject("entradasMes", BigDecimal.class)));
+        assertEquals(0, r.getObject("historico[-2].saidas", BigDecimal.class)
+                .compareTo(r.getObject("saidasMesAnterior", BigDecimal.class)));
+
+        // Escolhendo outro mês
+        String mesPassado = java.time.YearMonth.now().minusMonths(1).toString();
+        como(jwt).get("/api/resumo?mes=" + mesPassado).then().statusCode(200)
+                .body("mes", equalTo(mesPassado)).body("historico[-1].mes", equalTo(mesPassado));
+        como(jwt).get("/api/resumo?mes=dezembro").then().statusCode(400);
     }
 
     @Test

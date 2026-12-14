@@ -66,12 +66,24 @@ export interface TransferenciaInput {
   descricao: string;
 }
 
+export interface ResumoMes {
+  mes: string; // yyyy-MM
+  entradas: number;
+  saidas: number;
+}
+
 export interface Resumo {
   contas: Conta[];
   saldoGeral: number;
+  saldoGeralInicioMes: number;
+  saldoGeralFimMes: number;
+  mes: string; // yyyy-MM
   inicioMes: string;
   entradasMes: number;
   saidasMes: number;
+  entradasMesAnterior: number;
+  saidasMesAnterior: number;
+  historico: ResumoMes[];
 }
 
 export interface LinhaExtrato {
