@@ -54,3 +54,6 @@ frontend/.angular/
 
 # Front antigo (HTML/JS puro), substituído pelo Angular em frontend/
 src/main/resources/site/
+
+# Java portátil (copiado para o pendrive, não vai para o GitHub)
+/java/

@@ -153,7 +153,9 @@ curl -b cookies.txt -H "Content-Type: application/json" -X POST http://localhost
 (`-c` guarda o cookie do JWT e `-b` o envia, como o navegador faz.)
 
 ## 5. Levar para outro computador
-Copie a pasta `extrato-app` **sem** `target`, `dados`, `frontend/node_modules` e `src/main/resources/META-INF/resources`. Instale Java 21 e Node.js e rode `iniciar.bat`.
+**Pronto para rodar (pendrive):** copie a pasta `extrato-app` **já compilada** (com `target`) e coloque dentro dela uma pasta `java` com um JDK 21 portátil (por exemplo, o Temurin de https://adoptium.net, versão .zip). O `iniciar.bat` usa esse Java e não precisa de Node.js, Maven nem internet.
+
+**Só o código:** copie a pasta `extrato-app` **sem** `target`, `dados`, `java`, `frontend/node_modules` e `src/main/resources/META-INF/resources`. Instale Java 21 e Node.js e rode `iniciar.bat` (a primeira vez compila tudo e precisa de internet).
 Os dados ficam em `dados/extrato.mv.db`. Apague essa pasta para zerar tudo.
 
 ## 6. Configurações (`application.properties`)
